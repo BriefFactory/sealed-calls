@@ -9,7 +9,7 @@ import (
 	"gno.land/p/nt/markdown/sanitize/v0"
 )
 
-const realmPath = "/r/nym-brieffactory001/sealedcalls"
+const realmPath = "/r/nym-brieffactory001/sealedcalls/v1"
 
 // Render serves the gnoweb pages:
 //
@@ -74,7 +74,14 @@ func renderHome() string {
 		return false
 	})
 	b.WriteString("| 🟢 Open questions | 🔒 Calls sealed | 👤 Forecasters | 🏁 Resolved |\n|:---:|:---:|:---:|:---:|\n")
-	b.WriteString("| **" + strconv.Itoa(open) + "** | **" + strconv.Itoa(sealed) + "** | **" + strconv.Itoa(stats.Size()) + "** | **" + strconv.Itoa(done) + "** |\n\n")
+	forecasters := 0
+	stats.Iterate("", "", func(_ string, v any) bool {
+		if v.(*Stats).Sealed > 0 {
+			forecasters++
+		}
+		return false
+	})
+	b.WriteString("| **" + strconv.Itoa(open) + "** | **" + strconv.Itoa(sealed) + "** | **" + strconv.Itoa(forecasters) + "** | **" + strconv.Itoa(done) + "** |\n\n")
 	_ = closed
 
 	b.WriteString("## Questions\n\n")

@@ -1,14 +1,18 @@
+![banner](docs/img/banner.png)
+
 # 🔏 Sealed Calls
 
 **A commit-reveal forecasting journal on the gno.land testnet.** Seal a probability on-chain before a question closes, reveal it afterwards, and get a Brier score once the question resolves. Nobody can copy your call, you can't rewrite it, and calls you hide are scored as the worst possible forecast.
 
 | | |
 |---|---|
-| **Live app (gnoweb)** | https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls |
-| **Realm path** | `gno.land/r/nym-brieffactory001/sealedcalls` |
+| **Live app (gnoweb)** | https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls/v1 |
+| **Realm path** | `gno.land/r/nym-brieffactory001/sealedcalls/v1` |
 | **Chain** | onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
-| **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls$source |
-| **Demo video** | see the DoraHacks BUIDL page |
+| **On-chain source** | https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls/v1$source |
+| **Demo video** | [docs/demo.mp4](docs/demo.mp4) (about 2 minutes, captioned) |
+
+> An earlier prototype of this realm is also on testnet at `gno.land/r/nym-brieffactory001/sealedcalls`. `v1` is the release (it fixes the forecaster count on the home page). Use `v1`.
 
 ## Why
 
@@ -21,24 +25,38 @@ Sealed Calls makes a track record that can't be edited:
 - **No cherry-picking.** A call that is sealed and never revealed is scored as 100% on the wrong side when the question is finalized, and shows up as 👻 *ghosted* on the leaderboard.
 - **Proper scoring.** Every call gets a Brier score, which rewards calibration as well as being right, so a forecaster can't game it by always saying 99%.
 
+## Screenshots
+
+| While the commit window is open, only hashes are on-chain |
+|---|
+| ![While the commit window is open, only hashes are on-chain](docs/img/sealed.png) |
+
+| After resolution: Brier scores, and the never-revealed call scored 1.0 |
+|---|
+| ![After resolution: Brier scores, and the never-revealed call scored 1.0](docs/img/scored.png) |
+
+| Leaderboard ranked by edge over a coin flip |
+|---|
+| ![Leaderboard ranked by edge over a coin flip](docs/img/board.png) |
+
 ## Try it on testnet
 
 1. Get a key and some testnet GNOT from the [faucet](https://faucet.gno.land) (or use the Adena wallet).
-2. Open the [app](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls) and pick an open question, or ask your own with the **Ask a question** form.
+2. Open the [app](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls/v1) and pick an open question, or ask your own with the **Ask a question** form.
 3. Compute your commitment offline:
    ```bash
    scripts/seal.sh <question-id> <your-g1-address> <probability 0-100> <secret-salt>
    ```
-   (or use the in-app [commitment calculator](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls:hash) for practice).
+   (or use the in-app [commitment calculator](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls/v1:hash) for practice).
 4. Seal it:
    ```bash
-   gnokey maketx call -pkgpath gno.land/r/nym-brieffactory001/sealedcalls -func Commit \
+   gnokey maketx call -pkgpath gno.land/r/nym-brieffactory001/sealedcalls/v1 -func Commit \
      -args <id> -args <commitment> \
      -gas-fee 100000ugnot -gas-wanted 30000000 -broadcast \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <your-key>
    ```
 5. After the commit window, reveal with `-func Reveal -args <id> -args <p> -args <salt>`. The realm recomputes the hash and only accepts an exact match.
-6. When the asker resolves the question, every revealed call is scored and the [leaderboard](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls:board) updates.
+6. When the asker resolves the question, every revealed call is scored and the [leaderboard](https://onyx.testnets.gno.land/r/nym-brieffactory001/sealedcalls/v1:board) updates.
 
 ## How it works
 
@@ -121,7 +139,7 @@ export GNOROOT=$PWD/gno-src
 cd realm
 gno test -v .      # unit tests: lifecycle, tampering, windows, scoring, rendering
 gno lint .
-gnodev local .     # local node + gnoweb on http://127.0.0.1:8888/r/nym-brieffactory001/sealedcalls
+gnodev local .     # local node + gnoweb on http://127.0.0.1:8888/r/nym-brieffactory001/sealedcalls/v1
 ```
 
 The tests cover: the full ask → seal → reveal → resolve → finalize lifecycle, wrong-probability and wrong-salt reveals, reveals before and after the windows, resolving early or by a non-author, the author trying to forecast, re-sealing, late reveals after resolution, ghost scoring, input validation, leaderboard order and every Render route.
@@ -134,7 +152,7 @@ gnokey maketx addpkg -pkgdir realm -pkgpath gno.land/r/<your-namespace>/sealedca
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <key>
 ```
 
-Onyx parks new packages until its package approver enables them (usually a few seconds). Check with `gnokey query vm/qpkgmeta_json --data gno.land/r/<ns>/sealedcalls`.
+Onyx parks new packages until its package approver enables them (in our deploys this took one to two minutes). Check with `gnokey query vm/qpkgmeta_json --data gno.land/r/<ns>/sealedcalls`.
 
 ## Limits and next steps
 
@@ -146,7 +164,7 @@ Onyx parks new packages until its package approver enables them (usually a few s
 
 ```
 realm/
-  gnomod.toml            module gno.land/r/nym-brieffactory001/sealedcalls
+  gnomod.toml            module gno.land/r/nym-brieffactory001/sealedcalls/v1
   sealedcalls.gno        state + crossing API + scoring
   render.gno             gnoweb pages
   sealedcalls_test.gno   tests

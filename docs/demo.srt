@@ -1,0 +1,55 @@
+1
+00:00:00,100 --> 00:00:07,228
+Sealed Calls is a forecasting journal you can't fake. Make a call, seal it on chain, and get scored when the truth comes out.
+
+2
+00:00:07,928 --> 00:00:16,208
+This is the live realm on the onyx testnet. Anyone can open a yes or no question with a commit window and a reveal window, measured in blocks.
+
+3
+00:00:16,908 --> 00:00:25,740
+There are long running questions on Bitcoin and Ether prices at year end and on the hackathon itself, plus a short demo question about this chain's own block speed.
+
+4
+00:00:26,440 --> 00:00:36,328
+Three forecasters have sealed calls on question one. While the commit window is open, the chain only holds a salted hash. Nobody can copy your number, and nobody can herd.
+
+5
+00:00:37,028 --> 00:00:45,140
+The realm has a commitment calculator and a one click link to seal the call. For anything serious you compute the same hash offline with one shell command.
+
+6
+00:00:45,840 --> 00:00:51,504
+Committing sends just the hash. Trying to reveal before the window closes is refused by the realm itself.
+
+7
+00:00:52,204 --> 00:01:02,980
+After the commit window, forecasters reveal their number and salt. The realm recomputes the hash. Forecaster three sealed eighty percent and tries to claim ninety five. Rejected.
+
+8
+00:01:03,680 --> 00:01:11,120
+Two calls are revealed, sixty four and thirty five percent, and the crowd average updates. The third call stays sealed.
+
+9
+00:01:11,820 --> 00:01:23,580
+Then the question resolved. Block one million seven hundred twenty five thousand five hundred landed at nine forty five and forty two seconds, Eastern. Forty two seconds late, so the answer is no.
+
+10
+00:01:24,280 --> 00:01:39,256
+Every revealed call gets a Brier score: zero point four one for sixty four percent, and zero point one two for thirty five percent. The call that was never revealed counts as the worst possible forecast, a full one point oh. Hiding your misses never pays.
+
+11
+00:01:39,956 --> 00:01:46,484
+The leaderboard ranks everyone by edge over a coin flip, using every call they sealed, not just the ones they liked.
+
+12
+00:01:47,184 --> 00:01:52,488
+The rules are spelled out in the realm's own about page, so anyone can check how scores are computed.
+
+13
+00:01:53,188 --> 00:02:02,356
+And the code is short and readable on chain: window checks, an exact hash match, and tests for every path, including tampered reveals and ghosted calls.
+
+14
+00:02:03,056 --> 00:02:07,952
+Three questions are open on testnet right now. Seal your call before the window closes.
