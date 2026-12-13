@@ -1,6 +1,6 @@
 ![banner](docs/img/banner.png)
 
-# 🔏 Sealed Calls
+# Sealed Calls
 
 **A commit-reveal forecasting journal on the gno.land testnet.** Seal a probability on-chain before a question closes, reveal it afterwards, and get a Brier score once the question resolves. Nobody can copy your call, you can't rewrite it, and calls you hide are scored as the worst possible forecast.
 
@@ -121,8 +121,8 @@ All user text is passed through `gno.land/p/nt/markdown/sanitize/v0` before it i
 
 ### State
 
-- `questions`: `avl.Tree` of zero-padded id → `*Question` (text, author, windows, outcome, per-forecaster `avl.Tree` of `*Forecast`, insertion order).
-- `stats`: `avl.Tree` of address → `*Stats` (sealed, revealed, scored, ghosted, Brier sum, edge sum, questions asked). Scores are updated incrementally on `Reveal`, `Resolve` and `Finalize`, so rendering the leaderboard never re-scores history.
+- `questions`: `avl.Tree` of zero-padded id to `*Question` (text, author, windows, outcome, per-forecaster `avl.Tree` of `*Forecast`, insertion order).
+- `stats`: `avl.Tree` of address to `*Stats` (sealed, revealed, scored, ghosted, Brier sum, edge sum, questions asked). Scores are updated incrementally on `Reveal`, `Resolve` and `Finalize`, so rendering the leaderboard never re-scores history.
 
 ## Run and test locally
 
@@ -142,7 +142,7 @@ gno lint .
 gnodev local .     # local node + gnoweb on http://127.0.0.1:8888/r/nym-brieffactory001/sealedcalls/v1
 ```
 
-The tests cover: the full ask → seal → reveal → resolve → finalize lifecycle, wrong-probability and wrong-salt reveals, reveals before and after the windows, resolving early or by a non-author, the author trying to forecast, re-sealing, late reveals after resolution, ghost scoring, input validation, leaderboard order and every Render route.
+The tests cover: the full ask, seal, reveal, resolve, finalize lifecycle, wrong-probability and wrong-salt reveals, reveals before and after the windows, resolving early or by a non-author, the author trying to forecast, re-sealing, late reveals after resolution, ghost scoring, input validation, leaderboard order and every Render route.
 
 ## Deploy
 
